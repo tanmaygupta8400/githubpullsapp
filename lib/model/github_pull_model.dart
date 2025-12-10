@@ -10,7 +10,7 @@ class GithubPullModel {
   // String? state;
   // bool? locked;
   String? title;
-  // User? user;
+  User? user;
   String? body;
   String? createdAt;
   String? updatedAt;
@@ -49,7 +49,7 @@ class GithubPullModel {
         // this.state,
         // this.locked,
         this.title,
-        // this.user,
+        this.user,
         this.body,
         this.createdAt,
         this.updatedAt,
@@ -88,7 +88,7 @@ class GithubPullModel {
     // state = json['state'];
     // locked = json['locked'];
     title = json['title'];
-    // user = json['user'] != null ? new User.fromJson(json['user']) : null;
+    user = json['user'] != null ? new User.fromJson(json['user']) : null;
     body = json['body'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
@@ -148,9 +148,9 @@ class GithubPullModel {
     // data['state'] = this.state;
     // data['locked'] = this.locked;
     data['title'] = this.title;
-    // if (this.user != null) {
-    //   data['user'] = this.user!.toJson();
-    // }
+    if (this.user != null) {
+      data['user'] = this.user!.toJson();
+    }
     data['body'] = this.body;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
@@ -195,8 +195,8 @@ class GithubPullModel {
   }
 }
 
-// class User {
-//   String? login;
+class User {
+  String? login;
 //   int? id;
 //   String? nodeId;
 //   String? avatarUrl;
@@ -216,8 +216,8 @@ class GithubPullModel {
 //   String? userViewType;
 //   bool? siteAdmin;
 //
-//   User(
-//       {this.login,
+  User(
+      {this.login,
 //         this.id,
 //         this.nodeId,
 //         this.avatarUrl,
@@ -235,10 +235,11 @@ class GithubPullModel {
 //         this.receivedEventsUrl,
 //         this.type,
 //         this.userViewType,
-//         this.siteAdmin});
+//         this.siteAdmin
+        });
 //
-//   User.fromJson(Map<String, dynamic> json) {
-//     login = json['login'];
+  User.fromJson(Map<String, dynamic> json) {
+    login = json['login'];
 //     id = json['id'];
 //     nodeId = json['node_id'];
 //     avatarUrl = json['avatar_url'];
@@ -257,11 +258,11 @@ class GithubPullModel {
 //     type = json['type'];
 //     userViewType = json['user_view_type'];
 //     siteAdmin = json['site_admin'];
-//   }
+  }
 //
-//   Map<String, dynamic> toJson() {
-//     final Map<String, dynamic> data = new Map<String, dynamic>();
-//     data['login'] = this.login;
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['login'] = this.login;
 //     data['id'] = this.id;
 //     data['node_id'] = this.nodeId;
 //     data['avatar_url'] = this.avatarUrl;
@@ -280,9 +281,9 @@ class GithubPullModel {
 //     data['type'] = this.type;
 //     data['user_view_type'] = this.userViewType;
 //     data['site_admin'] = this.siteAdmin;
-//     return data;
-//   }
-// }
+    return data;
+  }
+}
 
 // class Head {
 //   String? label;
