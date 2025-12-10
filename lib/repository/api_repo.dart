@@ -29,7 +29,7 @@ class DashboardRepositoryImpl implements DashboardRepository {
   static const String loginUrl =
       "";
   // tanmaygupta8400/githubpullsapp/pulls
-  static const String pullRequestUrl = baseUrl + "googlesamples/mlkit/pulls";
+  static const String pullRequestUrl = baseUrl + "tanmaygupta8400/githubpullsapp/pulls";
 
   @override
   Future<LoginModel> login(email, password) async {
